@@ -295,6 +295,8 @@ def main():
     with open("/input/" + name, "rb") as fh:
         data = fh.read()
     a = list(map(int, data.split()))
+    if not a:
+        raise ValueError("empty input")
     t = a[0]
     pos = 1
     out = []
@@ -303,8 +305,12 @@ def main():
         cap = a[pos + 1]
         pos += 2
         seg = a[pos:pos + 2 * n]
+        if len(seg) != 2 * n:
+            raise ValueError("truncated case segment")
         pos += 2 * n
         out.append(str(_solve_case(seg[0::2], seg[1::2], cap)))
+    if pos != len(a):
+        raise ValueError("trailing data after last case")
     if name.endswith(".in"):
         out_name = name[:-3] + ".out"
     else:
